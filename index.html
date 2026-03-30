@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Biodata Kelas</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* HERO DENGAN FOTO + OVERLAY */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+
+    /* background image */
+    background: 
+        linear-gradient(
+            rgba(75, 0, 130, 0.7),
+            rgba(123, 63, 191, 0.7)
+        ),
+        url("bg.jpeg"); /* GANTI DENGAN FOTO KAMU */
+
+    background-size: cover;
+    background-position: center;
+}
+
+/* TEKS HERO */
+.hero-text h1 {
+    font-size: 48px;
+    margin: 10px 0;
+}
+
+.hero-text p {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+/* LIST */
+.list {
+    padding: 80px 0;
+    background: linear-gradient(
+        to bottom,
+        #7B3FBF,
+        #ffffff
+    );
+}
+
+/* JUDUL */
+.judul-list {
+    font-size: 32px; /* diperbesar */
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* NAMA */
+.nama {
+    display: block;
+    width: 65%;
+    margin: 12px auto;
+    padding: 18px;
+    background: #e0e0e0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: black;
+    transition: 0.3s;
+    font-size: 18px;
+}
+
+.nama:hover {
+    background: #4B0082;
+    color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-text">
+        <h1>Welcome,</h1>
+        <p>
+            this is mmbeyond<br>
+            from teknologi multimedia broadcasting B 2024
+        </p>
+    </div>
+</div>
+
+<!-- LIST -->
+<div class="list">
+
+    <h2 class="judul-list">Anggota Kelas</h2>
+
+    <div id="listNama"></div>
+
+</div>
+
+<script>
+
+// DATA SISWA
+const siswa = [
+    { nama: "Azza", file: "azza.html" },
+    { nama: "Ester", file: "ester.html" },
+    { nama: "Icha", file: "icha.html" },
+    { nama: "Karen", file: "karen.html" },
+    { nama: "Kartika", file: "kartika.html" },
+    { nama: "Ika", file: "ika.html" },
+    { nama: "Dipta", file: "dipta.html" },
+    { nama: "Sabiqul", file: "sabiqul.html" },
+    { nama: "Reky", file: "reky.html" },
+    { nama: "Nabil", file: "nabil.html" },
+    { nama: "Shafira", file: "shafira.html" },
+    { nama: "Diva", file: "diva.html" },
+    { nama: "Shafa", file: "shafa.html" },
+    { nama: "Raffi", file: "raffi.html" },
+    { nama: "Rehan", file: "rehan.html" },
+    { nama : "Angga", file: "angga.html"},
+    { nama : "Raka", file: "raka.html"},
+    { nama : "Radit", file: "radit.html"},
+    { nama : "Ezi", file: "ezi.html"},
+];
+
+// GENERATE LIST
+const container = document.getElementById("listNama");
+
+siswa.forEach((s, index) => {
+    const a = document.createElement("a");
+
+    a.href = s.file;
+    a.className = "nama";
+    a.innerText = (index + 1) + ". " + s.nama;
+
+    container.appendChild(a);
+});
+
+</script>
+
+</body>
+</html>
